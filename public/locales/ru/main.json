@@ -1,0 +1,11 @@
+{
+  "header": {
+    "logo": "<span>never</span>more",
+    "navs": {
+      "about": "обо мне",
+      "workflow": "как я работаю",
+      "pricing": "прайслист",
+      "reviews": "комменды"
+    }
+  }
+}
