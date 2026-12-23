@@ -27,7 +27,7 @@ export const List = styled.ul`
 `
 export const Item = styled.li`
   width: 72px;
-  aspect-ratio: 1 / 1;
+  height: 72px;
   cursor: pointer;
 `
 

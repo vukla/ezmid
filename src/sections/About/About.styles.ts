@@ -41,7 +41,6 @@ export const TabLabel = styled.button<{ $active: boolean }>`
   z-index: 2;
   
   span {
-    font-size: 4rem;
     display: inline-block;
     transform: rotate(180deg);
   }

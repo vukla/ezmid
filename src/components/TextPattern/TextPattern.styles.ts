@@ -32,7 +32,6 @@ export const Item = styled(Text)<{ $fontSize?: TextPatternFontSize, $isStroke?: 
   font-size: ${({ theme, $fontSize }) => $fontSize && $fontSize in theme.fontSize ? theme.fontSize[$fontSize as FontSize] : $fontSize };
   ${({ $rotate }) => $rotate && css`transform: rotate(${$rotate})`};
   opacity: ${({ $isColorized }) => $isColorized ? 1 : .1};
-  color: ${({ theme, $isStroke }) => $isStroke ? theme.colors.background : theme.colors.textMuted};
 
   ${({ $isStroke, theme }) => $isStroke && css`
     -webkit-text-stroke: 3px ${theme.colors.textMuted};

@@ -7,10 +7,12 @@ export const theme: DefaultTheme = {
     background: '#131316',
     backgroundDark: '#09090B',
     surface: '#1C1C21',
-    accent: '#E51D1D',
-    accentHover: 'hsl(0, 79%, 53%)',
+    accent: '#E41B1B',
+    accentHover: '#EA4848',
     text: '#E4E4E7',
-    textMuted: '#A1A1AA'
+    textMuted: '#A1A1AA',
+    shadow: '',
+    shadowAccent: ''
   },
   floatSpacing: (multiplier: number) => `${multiplier * BASE_SPACE}px`,
   fixedSpacing: {

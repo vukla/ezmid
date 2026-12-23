@@ -1,4 +1,3 @@
-import type { TranslationKey } from "@/types"
 import type { ReviewItem } from "./reviews.data"
 
 
@@ -13,7 +12,7 @@ const GRID_CARD_SIZES = [
 export type GridCardSize = (typeof GRID_CARD_SIZES)[number]
 
 export interface ResolvedReviewItem extends ReviewItem {
-  text: TranslationKey
+  text: string
   sizes: GridCardSize[]
 }
 
@@ -69,14 +68,19 @@ function getVisualTextWeight(text: string): number {
 }
 
 export function getAllowedSize(text: string, heroName: string): GridCardSize[] {
+  const SHORT_TEXT_LIMIT = 90
+  const MEDIUM_TEXT_LIMIT = 170
+
+  const NAME_LENGHT_LIMIT = 7
+
   const weight = getVisualTextWeight(text)
   const sizes: GridCardSize[] = []
-  const isWideHeader = heroName.length > 7
+  const isWideHeader = heroName.length > NAME_LENGHT_LIMIT
 
-  if(weight <= 90) {
+  if(weight <= SHORT_TEXT_LIMIT) {
     if (!isWideHeader) sizes.push('sm')
     sizes.push('ln', 'wd')
-  } else if (weight <=170) {
+  } else if (weight <= MEDIUM_TEXT_LIMIT) {
     if (!isWideHeader) sizes.push('tl')
     sizes.push('ln', 'wd')
   } else {
@@ -98,9 +102,9 @@ export function buildNextReviewGrid(
 ): NextGridState {
   const allIndexes = GRID_VARIANTS.map((_, i) => i)
   const freeIndexes = allIndexes.filter(i => !bannedGrids.includes(i))
-  const pickedIndexes = pickRandom(freeIndexes.length > 0 ? freeIndexes : allIndexes)
+  const pickedIndex = pickRandom(freeIndexes.length > 0 ? freeIndexes : allIndexes)
 
-  const matrix = GRID_VARIANTS[pickedIndexes]
+  const matrix = GRID_VARIANTS[pickedIndex]
   const gridAreas = matrix.map(row => `"${row}"`).join(' ')
   const slotIds = Array.from(new Set(matrix.flatMap(row => row.split(/\s+/))))
 
@@ -115,13 +119,13 @@ export function buildNextReviewGrid(
 
     const freeReviews = notBanned.length > 0 ? notBanned : fitting
     const pool = freeReviews.length > 0 ? freeReviews : reviewsPool.filter(review => !usedCards.has(review.id))
-    const pickedReviews = pickRandom(pool)
+    const pickedReview = pickRandom(pool)
 
-    usedCards.add(pickedReviews.id)
-    items.push({ slotId, review: pickedReviews })
+    usedCards.add(pickedReview.id)
+    items.push({ slotId, review: pickedReview })
   }
 
-  const nextBannedGrids = [pickedIndexes, ...bannedGrids].slice(0, maxGridBanDuration)
+  const nextBannedGrids = [pickedIndex, ...bannedGrids].slice(0, maxGridBanDuration)
   const newCardIds = items.map(item => item.review.id)
   const nextBannedCards = [...newCardIds, ...bannedCards].slice(0, maxCardBanDuration)
 

@@ -1,33 +1,17 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import type { TranslationKey } from '@/types'
+import type { TabId } from './about.data'
+import { TABS } from './about.data'
 
 import { Ribbon } from '@/components/Ribbon/Ribbon'
-
-import { Skills } from './tabs/Skills/Skills'
-import { WhyMe } from './tabs/WhyMe/WhyMe'
-import { Flexes } from './tabs/Flexes/Flexes'
-
-import * as S from './About.styles'
 import { Text } from '@/components/Text/Text'
 
-type TabId = 'skills' | 'whyme' | 'flexes'
+import * as S from './About.styles'
 
-interface TabData {
-  id: TabId
-  label: TranslationKey
-  Content: React.ComponentType
-}
-
-const TABS: TabData[] = [
-  { id: 'skills', label: 'about.sections.skills.title', Content: Skills },
-  { id: 'whyme', label: 'about.sections.whyme.title', Content: WhyMe },
-  { id: 'flexes', label: 'about.sections.flexes.title', Content: Flexes }
-]
 
 export function About() {
-  const [activeTab, setActiveTab] = useState<string | null>('skills')
+  const [activeTab, setActiveTab] = useState<TabId>('skills')
 
   const { t } = useTranslation('main')
 
@@ -46,7 +30,7 @@ export function About() {
             disabled={isOpen}
             onClick={() => setActiveTab(id)}
           >
-            <Text as='span' $size={48} $font='heading' $weight={500} $color='text'>{t(label)}</Text>
+            <Text as='span' $size={64} $font='heading' $weight={500} $color='text'>{t(label)}</Text>
           </S.TabLabel>
           {isOpen && <S.TabContent role="tabpanel"><Content /></S.TabContent>}
         </S.Tab>

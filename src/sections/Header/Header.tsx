@@ -1,22 +1,11 @@
 import { Trans, useTranslation } from 'react-i18next'
 
-import type { SectionsId, TranslationKey } from '@/types'
+import { NAV_ITEMS } from './header.data'
+
 import { LanguageSwitcher } from '@/components/LanguageSwitcher/LanguageSwitcher'
-import { Text } from '@/components/Text/Text'
 
 import * as S from './Header.styles'
 
-interface NavType {
-  id: SectionsId,
-  key: TranslationKey,
-}
-
-const NAV_ITEMS: NavType[] = [
-  { id: 'about', key: 'header.navs.about' },
-  { id: 'workflow', key: 'header.navs.workflow' },
-  { id: 'pricing', key: 'header.navs.pricing' },
-  { id: 'reviews', key: 'header.navs.reviews' }
-]
 
 export function Header() {
 
@@ -24,15 +13,17 @@ export function Header() {
 
   return <S.Header>
     <div>
-      <S.Logo href='#'>
+      <S.Logo as='a' href='#' $font='logo' $size={64} >
         <Trans t={t} i18nKey='header.logo' components={{ span: <span /> }} />
       </S.Logo>
       <nav>
         <S.List>
-          {NAV_ITEMS.map(({ id, key }) => <S.Item key={id}><Text as="a" href={`#${id}`} $font='heading' $weight={200}>{t(key)}</Text></S.Item>)}
+          {NAV_ITEMS.map(({ id, text }) => <li key={id}>
+            <S.Item as="a" href={`#${id}`} $font='heading' $weight={200}>{t(text)}</S.Item>
+          </li>)}
         </S.List>
       </nav>
     </div>
-    <S.Switcher><LanguageSwitcher /></S.Switcher>
+    <LanguageSwitcher />
   </S.Header>
 }

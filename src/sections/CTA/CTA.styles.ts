@@ -15,13 +15,10 @@ export const CTA = styled.section`
 export const Content = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 4px;
 `
-export const Title = styled.div``
-export const Subtitle = styled.div``
 export const ButtonWrapper = styled.div`
   width: max-content;
-  margin-top: 28px;
+  margin-top: 32px;
 `
 export const Background = styled.div`
   height: 100%;

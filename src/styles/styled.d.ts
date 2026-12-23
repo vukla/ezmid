@@ -10,6 +10,8 @@ declare module "styled-components" {
       accentHover: string
       text: string
       textMuted: string
+      shadow: string
+      shadowAccent: string
     }
     floatSpacing: (multriplier: number) => string
     fixedSpacing: {

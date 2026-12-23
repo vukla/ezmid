@@ -10,26 +10,26 @@ export const Workflow = styled.section`
 
 export const Decoration = styled.div``
 export const Image = styled.img`
-  height: 250px;
 `
 
-export const Step = styled.div<{ $reversed: boolean, $inactive?: boolean }>`
+export const Step = styled.div<{ $leftSided: boolean, $inactive?: boolean }>`
   height: 250px;
   display: flex;
   position: relative;
   overflow: hidden;
+  transition: .5s;
 
-  ${({ theme, $reversed }) => css`
-    padding: 0 ${theme.fixedSpacing.xxl};
-    flex-direction: ${$reversed ? 'row' : 'row-reverse'};
-    text-align: ${$reversed ? 'left' : 'right'};
+  ${({ theme, $leftSided }) => css`
+    padding: 0 96px;
+    flex-direction: ${$leftSided ? 'row' : 'row-reverse'};
+    text-align: ${$leftSided ? 'left' : 'right'};
     background: linear-gradient(
-      ${$reversed ? 'to left' : 'to right'},
+      ${$leftSided ? 'to left' : 'to right'},
       ${theme.colors.background} 0%,
       ${theme.colors.backgroundDark} 25%
     );
     ${Decoration} {
-      margin: ${$reversed ? '0 0 0 auto' : '0 auto 0 0'};
+      margin: ${$leftSided ? '0 0 0 auto' : '0 auto 0 0'};
       transform: translateY(-12.5%);
     } 
   `}

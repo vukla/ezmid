@@ -1,12 +1,13 @@
 {
   "header": {
-    "logo": "<span>never</span>more",
+    "logo": "<span>ez</span>mid",
     "navs": {
       "about": "about",
       "workflow": "my terms",
       "pricing": "pricing",
       "reviews": "commends"
-    }
+    },
+    "switcher": "Selected language: {{ lang }}"
   },
   "hero": {
     "title": "STOP\n<span>LOSING</span>\nMID",
@@ -109,56 +110,103 @@
     }
   },
   "victims": {
-    "background": "victims"
+    "background": "VICTIMS"
   },
   "pricing": {
     "ribbon": "pricing",
     "includes": "Includes:",
-    "button": "buy tariff",
+    "button": "order now",
     "cards": {
       "soulseeker": {
         "title": "Soulseeker",
-        "subtitle": "Starter Pack",
-        "description": "<p>A calm, reliable start. I step onto the lane,</p><p>consistently outfarm the opponent and secure win cleanly</p><p>without unnecessary risks.</p>",
+        "subtitle": "<span>Starter</span> Pack",
+        "description": "I walk mid, crush your opponent, and send them back to the fountain",
         "features": [
           "Consistent last-hitting and wave control",
           "A won mid lane with zero overextending or feeding",
           "Enemy Ancient destroyed before minute 40",
           "Standard +25 MMR without breaking a sweat"
-        ]
+        ],
+        "price": "any\nsoul"
       },
       "soulseer": {
         "title": "Soulseer",
-        "subtitle": "Standart Pack",
-        "description": "<p>Standard procedure: show up mid and take the match.</p><p>The opponent won't even realize the timings</p><p>while I farm them and their tower simultaneously.</p>",
+        "subtitle": "<span>Standard</span> Pack",
+        "description": "I take mid, break their game, and turn their laning stage into a nightmare",
         "features": [
           "Last-hitting literally every creep on the lane",
           "Rapid snowball and roaming side lanes",
           "Throne taken down before minute 30–35",
           "A guaranteed +25 MMR in the bag"
-        ]
+        ],
+        "price": "worthy\nsoul"
       },
       "soulreaper": {
         "title": "Soulreaper",
-        "subtitle": "Advanced Pack",
-        "description": "",
+        "subtitle": "<span>Advanced</span> Pack",
+        "description": "I step mid, farm your opponent like a creep, and tilt their entire team",
         "features": [
-          "",
-          "",
-          "",
-          ""
-        ]
+          "Ruthless creep denies on every wave",
+          "Enemy mid tower obliterated by minute 8",
+          "Complete stomp and Ancient destroyed under 25 minutes",
+          "An effortless +30 MMR added to you"
+        ],
+        "price": "radiant\nsoul"
       },
       "souleater": {
         "title": "Souleater",
-        "subtitle": "Premium Pack",
-        "description": "",
+        "subtitle": "<span>Premium</span> Pack",
+        "description": "I claim mid, harvest their soul, and subject them to pure, career-ending humiliation",
         "features": [
-          "",
-          "",
-          "",
-          ""
-        ]
+          "Tips after every single solo kill",
+          "Driving the enemy midlaner straight to AFK",
+          "Game annihilation wrapped up in 20 minutes",
+          "Double Down token popped for a massive +60 MMR"
+        ],
+        "price": "pure\nsoul"
+      }
+    },
+    "modal": {
+      "confirm": {
+        "terms": "I agree to the <a>Terms of Service</a> and <a>Soul Selling Policy</a>",
+        "button": "continue payment",
+        "price": "price"
+      },
+      "payment": {
+        "checks": {
+          "theme": "Checking your dark theme...",
+          "night": "Checking if it's night-time...",
+          "browser": "Scanning your browser...",
+          "cores": "Checking your CPU...",
+          "heartbeat": "Checking that you're alive...",
+          "love": "Checking your love for me...",
+          "myself": "Checking that you're not me..."
+        }
+      },
+      "result": {
+        "success": {
+          "title": "Soul <span>accepted</span>",
+          "accepted": {
+            "description": "On my way, ready to win?",
+            "button": "yeah, gg ez :)"
+          },
+          "forsePassed": {
+            "description": "Ugh, you're hopeless\nFine, on my way",
+            "button": "yaaaay!"
+          }
+        },
+        "fail": {
+          "title": "Soul <span>rejected</span>",
+          "counter": "Remaining attempts: {{ count }}",
+          "rejected": {
+            "description": "Your soul isn't {{ price }}",
+            "button": "hey, check again!"
+          },
+          "rejectedAgain": {
+            "description": "Your soul still isn't {{ price }}\nNothing changes",
+            "button":  "but please!"
+          }
+        }
       }
     }
   },
@@ -174,20 +222,20 @@
       "ember_spirit": "Balance in all things.\nEnemy mid completely crushed.\nFast throne, zero mercy.\nFour words is plenty.",
       "huskar": "Honestly? I'm a little mad. I picked Huskar to fight on the edge of death and sacrifice my blood in glorious combat.\n\nInstead, you stomped mid so hard their carry abandoned at minute twelve and I barely dropped below 90% HP. Five stars anyway.",
       "invoker": "A passable display of rudimentary lane dominance. Naturally, I could have executed it with vastly superior elegance, had I not been busy contemplating the deeper mysteries of the arcane.\n\nYou controlled the wave decently enough, though your spell sequencing lacked true artistry. Worse still, you missed a melee creep on wave four. Unforgivable. Four stars.",
-      "io": "*joyful tethered beeps* *grateful cosmic chimes*",
-      "kotl": "Ah, splendid display, my young friend! You illuminated the mid lane so brightly their carry forgot how to last-hit. Need mana?",
+      "io": "*joyful tethered beeps*\n*grateful cosmic chimes*",
+      "keeper_of_the_light": "Ah, splendid display, my young friend! You illuminated the mid lane so brightly their carry forgot how to last-hit. Need mana?",
       "leshrac": "All existence is torment, yet watching you dismantle their midlaner's sanity wave after wave brought a rare flicker of joy to my wretched soul.\n\nTheir tower fell in ashes, their team dissolved into blame, and all-chat became a symphony of despair. Delicious.",
       "lina": "Not bad, I'll admit you brought some heat. Not nearly as hot as me, obviously, and you could've ended with a bit more flair. Four stars.",
       "lone_druid": "My bear and I both agree: finest midlaner we've seen in centuries. Five paws up.",
-      "marci": "*approving whistle* *enthusiastic thumbs up*",
+      "marci": "*approving whistle*\n*enthusiastic thumbs up*",
       "meepo": "Yo, this guy is actually insane! Me and the boys were just chilling in the jungle stacking ancients, and before we even finished our Blink Daggers, he already took their tier-three tower.\n\nWait—let me type! No, it's my turn! Anyway, all five of us give five stars. That's like... twenty-five stars total, right?",
       "monkey_king": "Look, I could've easily solo-carried that match blindfolded from a treetop, I just felt like letting someone else have the spotlight for once.\n\nGotta give credit where it's due though — the lane rotations were clean and their midlaner tilted out of his mind. Still docking a star because there's only room for one king in the mid lane.",
       "necrophos": "Ah, how delightfully toxic. You sent their midlaner to the fountain so often they practically moved in. A truly terminal stomp.",
-      "od": "I foresaw their defeat long before the horn sounded, yet your execution still intrigued me.\n\nYou drained their midlaner's morale so thoroughly I didn't even have to steal their intelligence — there was nothing left to take.",
+      "outworld_destroyer": "I foresaw their defeat long before the horn sounded, yet your execution still intrigued me.\n\nYou drained their midlaner's morale so thoroughly I didn't even have to steal their intelligence — there was nothing left to take.",
       "pangolier": "Magnifique! Such grace, such audacity, such ruthless panache! You carved through their defenses like a true duelist. I salute you!",
-      "primal_beast": "*LONG TRIUMPHANT ROAR* *happy ground stomping*",
+      "primal_beast": "*LONG TRIUMPHANT ROAR*\n*happy ground stomping*",
       "puck": "Oh, how terribly amusing! Watching the enemy mid flail in confusion while you danced around every gank was pure theater.",
-      "qop": "Loved every second — especially when their mid started screaming in all-chat.",
+      "queen_of_pain": "Loved every second — especially when their mid started screaming in all-chat.",
       "rubick": "Fascinating! Truly extraordinary technique! I spent the entire laning stage taking meticulous notes on your creep aggro, rune timing, and spell positioning.\n\nI tried to replicate your exact lane dominance in my very next match, though somehow I still went 0-7 before minute fifteen. Clearly, this is dark sorcery beyond even my Spell Steal.",
       "shadow_fiend": "Totally unbiased customer here. Best midlaner in the realm, stole every soul on the map.",
       "sniper": "Ho ho, ha ha! Barely had to leave my tower while you wiped the whole lobby. Easy MMR!",
@@ -200,7 +248,7 @@
   },
   "CTA": {
     "title": "are u ready?",
-    "subtitle": "Sell me ur soul\nand stop loosing mmrs",
+    "subtitle": "Sell me ur soul and stop loosing mmrs",
     "button": "sell soul"
   },
   "footer": {

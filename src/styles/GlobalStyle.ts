@@ -9,6 +9,7 @@ export const GlobalStyle = createGlobalStyle`
 
   html {
     scroll-behavior: smooth;
+    scrollbar-gutter: stable;
   }
 
   body {
@@ -22,40 +23,52 @@ export const GlobalStyle = createGlobalStyle`
       );
       color: ${theme.colors.text};
     `}
+    
+    &:has(dialog[open]) {
+      overflow: hidden;
+    }
+  }
+
+  dialog { 
+    margin: auto;
+    border: 0;
+    padding: 0;
+    background: transparent;
+
+    &:active, &:focus {
+      outline: none;
+    }
+
+    &::backdrop {
+      background: #09090b98;
+      backdrop-filter: blur(5px);
+    }
   }
 
   a {
     color: unset;
     text-decoration: none;
-  }
-
-  /* h1, h3, h5 {
-    font-family: "Unbounded", sans-serif;
-  }
-
-  h1, h2 { font-weight: 600 }
-
-  h1 { 
-    font-size: 8rem;
-    line-height: 8rem;
-  }
-  h3 { font-size: 4rem }
-  h5 { font-size: 3rem } */
-
-  p {
-    font-family: "Golos Text", sans-serif;
-    font-size: 2rem;
-    font-weight: 200;
+    display: inline-flex;
   }
 
   span {
-    color: ${({ theme }) => theme.colors.accent }
+    color: ${({ theme }) => theme.colors.accent };
+    transition: .15s;
   }
 
   img {
     height: 100%;
     display: block;
     user-select: none;
+  }
+
+  svg {
+    width: 100%;
+    height: 100%;
+
+    path {
+      fill: ${({ theme }) => theme.colors.text}
+    }
   }
 
   li {
@@ -65,5 +78,12 @@ export const GlobalStyle = createGlobalStyle`
   button {
     background: transparent;
     border: none;
+    outline: none;
+    color: ${({ theme }) => theme.colors.text};
+    cursor: pointer;
+  }
+
+  input {
+    outline: none;
   }
 `

@@ -31,7 +31,8 @@ export const TextPattern = ({
   sequenceMode,
   sequenceOffset,
   isColorized,
-  $color
+  $color = 'textMuted',
+  $font = 'heading'
 }: TextPatternProps) => {
 
   const baseNumber = useMemo(() => {
@@ -49,7 +50,6 @@ export const TextPattern = ({
     })
   }, [text, rows, repeat, baseNumber, sequenceMode, sequenceOffset])
 
-  console.log(123)
 
   return <S.TextPattern aria-hidden>
     {itemRows.map((content, i) => {
@@ -58,13 +58,13 @@ export const TextPattern = ({
           as="span"
           data-text={content}
           $rotate={rotate}
-          $font='heading'
+          $font={$font}
           $fontSize={size}
           $weight={600}
           $lineHeight={$lineHeight}
           $isStroke={stroke}
           $isColorized={isColorized}
-          $color={isColorized ? $color : undefined}
+          $color={$color}
         >
           {content}
         </S.Item>

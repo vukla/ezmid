@@ -19,60 +19,42 @@ export const TextWrapper = styled.div`
 export const Description = styled(Text)`
   margin-bottom: ${({ theme }) => theme.fixedSpacing.m};
 `
-export const Char = styled.div`
-  width: min-content;
-  height: 100%;
+export const Character = styled.div`
   display: grid;
   position: absolute;
-  right: 0;
-  z-index: -1;
+  right: -64px;
+  z-index: 2;
   pointer-events: none;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+
+    ${({ theme }) => css`
+      background: radial-gradient(
+        circle at 95% 95%,
+        ${theme.colors.accent}40 0%,
+        transparent 75%
+    );
+  `}
+  }
 `
 const sfStyles = css`
   height: 100%;
   grid-area: 1 / 1;
-`
-export const Body = styled.div`
-  ${sfStyles}
   position: relative;
-  right: -16px;
 `
-export const Shards = styled.div`
+export const Body = styled.img`
   ${sfStyles}
-  position: relative;
-  right: 24px;
+  z-index: 2;
 `
-export const Smoke = styled.div`
-  ${sfStyles}
-`
-export const BackgroundColumn = styled.div`
-  width: 600px;
-  height: 3000px;
-  ${({ theme }) => css`
-    background: linear-gradient(
-      180deg,
-      ${theme.colors.backgroundDark} 0%,
-      ${theme.colors.background} 100%
-    );
-  `}
+export const SmallShards = styled.img`${sfStyles}`
+export const BigShards = styled.img`${sfStyles}`
+export const Background = styled.img`
   position: absolute;
-  top: -750px; right: 250px;
-  transform: rotate(45deg);
-  z-index: -2;
-  pointer-events: none;
-`
-export const Glow = styled.div`
-  width: 600px;
-  height: 600px;
-  position: absolute;
-  bottom: 100px; right: 50px;
-  ${({ theme }) => css`
-    background: radial-gradient(
-      circle,
-      ${theme.colors.accent}66 0%,
-      transparent 70%
-    );
-  `}
-  z-index: -1;
+  z-index: 1;
   pointer-events: none;
 `
