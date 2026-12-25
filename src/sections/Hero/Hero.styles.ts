@@ -1,5 +1,7 @@
-import { Text } from "@/components/Text/Text"
 import styled, { css } from "styled-components"
+import { Text } from "@/components/Text/Text"
+import brushStroke from '@/assets/images/hero/BrushStroke.svg'
+import { glowingText } from "@/styles/sharedStyles"
 
 export const Hero = styled.section`
   min-height: 100vh;
@@ -16,13 +18,37 @@ export const TextWrapper = styled.div`
   align-items: flex-start;
   gap: ${({ theme }) => theme.fixedSpacing.m};
 `
+export const BrushHighlight = styled.span`
+  color: ${({ theme }) => theme.colors.text};
+  position: relative;
+  z-index: 1;
+  padding: 4px 8px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -16px -64px;
+    z-index: -1;
+    -webkit-mask: url(${brushStroke}) no-repeat center / 100% 100%;
+    mask: url(${brushStroke}) no-repeat center / 100% 100%;
+    background-color: ${({ theme }) => theme.colors.accent};
+  }
+`
 export const Description = styled(Text)`
   margin-bottom: ${({ theme }) => theme.fixedSpacing.m};
+  padding-left: 16px;
+  border-left: 5px solid ${({ theme }) => theme.colors.accent};
+
+  span {
+    color: ${({ theme }) => theme.colors.text};
+    font-weight: 600;
+    ${glowingText}
+  }
 `
 export const Character = styled.div`
   display: grid;
   position: absolute;
-  right: -64px;
+  right: 0;
   z-index: 2;
   pointer-events: none;
   isolation: isolate;
@@ -46,6 +72,7 @@ const sfStyles = css`
   height: 100%;
   grid-area: 1 / 1;
   position: relative;
+  top: 0; bottom: 0;
 `
 export const Body = styled.img`
   ${sfStyles}

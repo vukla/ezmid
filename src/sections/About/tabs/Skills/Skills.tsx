@@ -1,34 +1,20 @@
-import { type ComponentType, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { TranslationKey } from '@/types'
 
-import { Spells } from './Spells/Spells'
-import { Stats } from './Stats/Stats'
+import { type SubTabId, SUBTABS } from './skills.data'
 
 import { TextPattern } from '@/components/TextPattern/TextPattern'
 import { Text } from '@/components/Text/Text'
 
 import * as S from './Skills.styles'
 
-type SubTabId = 'stats' | 'spells'
-
-interface SubTab {
-  id: SubTabId
-  label: TranslationKey
-  Content: ComponentType
-}
-
-const SUBTABS: SubTab[] = [
-  { id: 'stats', label: 'about.sections.skills.stats.button', Content: Stats},
-  { id: 'spells', label: 'about.sections.skills.spells.button', Content: Spells}
-]
 
 export function Skills() {
 
   const { t } = useTranslation('main')
 
   const [activeTab, setActiveTab] = useState<SubTabId>('stats')
-  const ActiveContent = SUBTABS.find(tab => tab.id === activeTab)?.Content ?? Stats
+  const ActiveContent = SUBTABS.find(tab => tab.id === activeTab)?.Content ?? SUBTABS[0].Content
 
   return <S.Skills>
     <S.Tabs role='tablist'>
@@ -37,11 +23,11 @@ export function Skills() {
 
         return <S.Tab
           key={id}
-          type='button'
+          onClick={() => setActiveTab(id)}
+          $active={isActive}
+          
           role='tab'
           aria-selected={isActive}
-          $active={isActive}
-          onClick={() => setActiveTab(id)}
         >
           <Text as='span' $size={48} $font='heading' $weight={500} $color='text'>{t(label)}</Text>
         </S.Tab>

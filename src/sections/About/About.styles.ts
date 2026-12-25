@@ -9,19 +9,27 @@ export const About = styled.section`
 export const Content = styled.div`
   width: 100%;
   display: flex;
-  align-items: stretch;
   gap: ${({ theme }) => theme.fixedSpacing.l};
+  align-items: stretch;
 `
 export const Tab = styled.div<{$active?: boolean}>`
   min-width: 0;
+  display: flex;
   background: ${({ theme }) => theme.colors.surface};
   transition: all .3s;
   position: relative;
   overflow: hidden;
 
+
   ${({ $active }) => $active && css`
-    display: flex;
     flex: 1;
+  `}
+
+  ${({ $active }) => !$active && css`
+    &:hover, &:focus-visible {
+      background: ${({ theme }) => theme.colors.accentHover};
+      cursor: pointer;
+    }  
   `}
 `
 export const TabContent = styled.div`
@@ -32,10 +40,10 @@ export const TabContent = styled.div`
   position: relative;
 `
 export const TabLabel = styled.button<{ $active: boolean }>`
-  flex-shrink: 0;
   padding: ${({ theme }) => theme.fixedSpacing.xxl};
+  flex-shrink: 0;
   writing-mode: vertical-rl;
-  text-align: end;
+  text-align: start;
   user-select: none;
   cursor: pointer;
   z-index: 2;
@@ -49,6 +57,6 @@ export const TabLabel = styled.button<{ $active: boolean }>`
     background: ${theme.colors.accent};
     cursor: default;
 
-    span { visibility: hidden }
+    span { opacity: 0 }
   `}
 `

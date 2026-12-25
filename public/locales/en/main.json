@@ -10,8 +10,8 @@
     "switcher": "Selected language: {{ lang }}"
   },
   "hero": {
-    "title": "STOP\n<span>LOSING</span>\nMID",
-    "subtitle": "Gimme your soul\nand I'll stand up for you",
+    "title": "STOP\n<highlight>LOSING</highlight>\nMID",
+    "description": "Sell your <strong>soul</strong>\nand never lose mid again",
     "button": "loot mmr"
   }, 
   "about": {
@@ -22,7 +22,7 @@
         "stats": {
           "button": "Stats",
           "title": "Shadow Fiend",
-          "attribute": { "name": "Main Atribute", "value": "Agility" },
+          "attribute": { "name": "Main Attribute", "value": "Agility" },
           "damage": { "name": "Damage" },
           "armor": { "name": "Armor" },
           "movespeed": { "name": "Movespeed" },

@@ -11,9 +11,10 @@ import * as S from './About.styles'
 
 
 export function About() {
-  const [activeTab, setActiveTab] = useState<TabId>('skills')
 
+  const [activeTab, setActiveTab] = useState<TabId>('skills')
   const { t } = useTranslation('main')
+
 
   return <S.About id='about' >
     <Ribbon href='#about' text={t('about.ribbon')} />
@@ -23,16 +24,16 @@ export function About() {
 
         return <S.Tab key={id} $active={isOpen}>
           <S.TabLabel
-            type='button'
-            role='tab'
-            aria-selected={isOpen}
-            $active={isOpen}
-            disabled={isOpen}
+            id={`tab-${id}`}
             onClick={() => setActiveTab(id)}
+            $active={isOpen}
+
+            aria-disabled={isOpen}
+            aria-extanded={isOpen}
           >
             <Text as='span' $size={64} $font='heading' $weight={500} $color='text'>{t(label)}</Text>
           </S.TabLabel>
-          {isOpen && <S.TabContent role="tabpanel"><Content /></S.TabContent>}
+          {isOpen && <S.TabContent role="region" aria-labelledby={`tab-${id}`}><Content /></S.TabContent>}
         </S.Tab>
       })}
     </S.Content>

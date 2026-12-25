@@ -17,18 +17,20 @@ export function Hero() {
 
 
   return <S.Hero>
-    <S.Background src={backgroundColumn} alt='' aria-hidden />
+    <S.Background src={backgroundColumn} alt='' />
     <S.TextWrapper>
-      <Text $font='heading' $size={128} $lineHeight={1} $weight={500}>
-        <Trans i18nKey='hero.title' components={{ span: <span /> }} />
+      <Text as='h1' $font='heading' $size={128} $lineHeight={1} $weight={500}>
+        <Trans t={t} i18nKey='hero.title' components={{ highlight: <S.BrushHighlight /> }} />
       </Text>
-      <S.Description $font='body'>{t('hero.subtitle')}</S.Description>
-      <Button as="a" href="#pricing">{t('hero.button')}</Button>
+      <S.Description $font='body' $lineHeight={1}>
+        <Trans t={t} i18nKey='hero.description' components={{ strong: <span /> }} />
+      </S.Description>
+      <Button onClick={() => location.assign('#pricing')}>{t('hero.button')}</Button>
     </S.TextWrapper>
-    <S.Character aria-hidden>
+    <S.Character>
       <S.Body src={body} alt='Shadow Fiend' />
-      <S.SmallShards src={smallShards} alt='' aria-hidden />
-      <S.BigShards src={bigShards} alt='' aria-hidden />
+      <S.SmallShards src={smallShards} alt='' />
+      <S.BigShards src={bigShards} alt='' />
     </S.Character>
   </S.Hero>
 }

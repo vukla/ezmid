@@ -1,5 +1,7 @@
-import styled, { css } from "styled-components"
+import styled from "styled-components"
+
 import { Text } from "@/components/Text/Text"
+import { glowingText, glowingTextAccent } from "@/styles/sharedStyles"
 
 export const Header = styled.header`
   width: 100%;
@@ -15,12 +17,7 @@ export const Logo = styled(Text)`
   text-box: trim-start cap alphabetic;
   
   &:hover, &:focus-visible {
-    span { 
-      ${({ theme }) => css`
-        color: ${theme.colors.accentHover};
-        text-shadow: 0 0 16px ${theme.colors.accentHover}80;
-      `}
-    }
+    span { ${glowingTextAccent} }
   }
 `
 export const List = styled.ul`
@@ -31,10 +28,5 @@ export const Item = styled(Text)`
   color: ${({ theme }) => theme.colors.textMuted};
   transition: .15s;
 
-  &:hover, &:focus-visible { 
-    ${({ theme }) => css`
-      color: ${theme.colors.text};
-      text-shadow: 0 0 8px ${theme.colors.text}80;
-    `}
-  }
+  &:hover, &:focus-visible { ${glowingText} }
 `

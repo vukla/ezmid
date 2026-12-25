@@ -1,5 +1,5 @@
 import styled, { css } from "styled-components"
-import { tabBackground } from "../../../../styles/sharedStyles"
+import { tabBackground } from "@/styles/sharedStyles"
 
 export const Skills = styled.div`
   width: 100%;
