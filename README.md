@@ -1,77 +1,60 @@
-# React + TypeScript + Vite
+# 🔥 ezmid: Shadow Fiend на миду
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Лендинг-визитка вымышленной услуги: **Shadow Fiend** из Dota 2 отстоит за тебя мид, а плата за это твоя душа. Проект с фокусом на выразительный дизайн, строгую типизацию и мультиязычность.
 
-Currently, two official plugins are available:
+![Первый экран лендинга](./docs/preview.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚧 Статус: в разработке
 
-## React Compiler
+- [ ] Локализация на шесть языков
+- [ ] Адаптивная вёрстка
+- [ ] Анимации
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## ✨ Ключевые особенности
 
-Note: This will impact Vite dev & build performances.
+* **Международность (`i18n`):** шесть языков (английский, русский, немецкий, испанский, японский, польский) с автоопределением и собственным переключателем.
+* **Типизированные переводы:** TypeScript ловит опечатки в ключах `t()`.
+* **Интерактив:** вкладки «Обо мне», видео способностей, слайдер тарифов с управлением с клавиатуры.
+* **Отзывы:** сетка карточек пересобирается по кнопке.
+* **Атмосфера:** многослойный арт героя, бегущая лента имён героев и фоновые текстовые паттерны.
 
-## Expanding the ESLint configuration
+## 🛠 Технологический стек
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+* **Core:** `React` + `TypeScript`, `React Compiler`.
+* **Build Tool:** `Vite`.
+* **Styling:** `Styled Components`.
+* **Слайдер:** `Swiper`.
+* **i18n:** `i18next`, `react-i18next`.
+* **Code Quality:** `ESLint`.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🚀 Быстрый старт
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Нужны Node.js 20.19+ или 22.12+ и Yarn.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. Клонируй репозиторий:
+   ```bash
+   git clone https://github.com/vukla/ezmid.git
+   cd ezmid
+   ```
+2. Установи зависимости:
+   ```bash
+   yarn install
+   ```
+3. Запусти сервер для разработки:
+   ```bash
+   yarn dev
+   ```
 
-```
+## 📂 Структура проекта
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+* **/src/sections**: секции страницы, каждая со своими стилями.
+* **/src/components**: переиспользуемые UI-компоненты.
+* **/src/i18n**: настройка i18next и типы переводов.
+* **/src/styles**: тема и глобальные стили.
+* **/public/locales**: файлы переводов.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## ⚠️ Дисклеймер
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Некоммерческий фан-проект для портфолио. Настоящих заказов и платежей нет. Dota 2 и Shadow Fiend принадлежат Valve Corporation.
 
-```
+Designed & Developed by [Vukla](https://github.com/vukla).
